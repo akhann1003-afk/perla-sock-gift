@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чарівна шкарпетка — Perla Helsa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Piazzolla:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, festive, calm — a quiet winter night with one gift in it.
+   IDEA: an Advent stocking hung over a snowy village; you pick one and it opens.
+   PICTURE: three realistic stockings, then the chosen one, then the gift box.
+   COLOUR and TYPE: navy night #1A2150, lavender #B69CFF, gold #F5C86B; Piazzolla italic titles, Onest text.
+   LAYOUT: fullscreen stage; centred choice; two columns (visual | form) from 1024px, stacked below. */
+:root{color-scheme:dark;--navy:#1A2150;--navy2:#20295E;--lav:#B69CFF;--gold:#F5C86B;--err:#FF8A80;--ok:#9BE3B4;--ink:#11142E;--txt:#fff;--mut:rgba(255,255,255,.74);--line:rgba(255,255,255,.22);
+  --ease:cubic-bezier(.22,1,.36,1);--t-move:.6s;--t-fade:.4s}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--navy);color:var(--txt);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+.stage{position:relative;min-height:100dvh;overflow:hidden;isolation:isolate;
+  background:var(--navy) url(assets/bg-mobile.webp) center bottom/cover no-repeat}
+@media (min-width:768px) and (min-aspect-ratio:4/5){.stage{background-image:url(assets/bg-desktop.webp)}}
+.veil{position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity var(--t-fade);
+  background:radial-gradient(120% 70% at 50% 45%,rgba(16,20,56,.15),rgba(16,20,56,.55)),linear-gradient(180deg,rgba(16,20,56,.25),rgba(16,20,56,0) 30%,rgba(16,20,56,.15) 60%,rgba(12,15,44,.82))}
+[data-step=choose] .veil{opacity:.55}
+.top{position:absolute;inset:16px 16px auto;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.label{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:40px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-size:13px;font-weight:500}
+.label i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(17,20,46,.35);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.icon-btn:hover{background:rgba(255,255,255,.16)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.grid{display:grid;min-height:100dvh}
+.grid>section{grid-area:1/1;transition:opacity var(--t-fade) var(--ease),visibility 0s linear var(--t-fade)}
+.off{opacity:0;visibility:hidden;pointer-events:none}
+section:not(.off){transition-delay:0s}
+/* choose */
+#choose{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:88px 20px 56px;gap:0}
+h1,h2{font:italic 600 clamp(30px,6.4vw,48px)/1.08 Piazzolla,Georgia,serif;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(28px,5.4vw,40px)}
+h1:focus,h2:focus{outline:none}
+.sub{color:var(--mut);margin:12px auto 0;max-width:34ch;font-weight:300;font-size:17px}
+.row{display:flex;gap:clamp(14px,4vw,48px);margin:clamp(28px,6vh,56px) 0 clamp(18px,3vh,28px);align-items:flex-end}
+.ph{width:clamp(88px,25vw,150px);aspect-ratio:.492}
+.hint{font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.hint b{font-weight:500;color:var(--gold)}
+[data-step=selected] #choose .txt{opacity:0;transform:translateY(-8px)}
+#choose .txt{transition:opacity .35s,transform .35s var(--ease)}
+/* socks layer */
+.layer{position:absolute;inset:0;pointer-events:none;z-index:3}
+.sock{position:absolute;left:0;top:0;width:240px;aspect-ratio:.492;padding:0;border:0;background:none;cursor:pointer;transform-origin:0 0;pointer-events:none;
+  transition:transform var(--t-move) var(--ease),opacity var(--t-fade) var(--ease);-webkit-tap-highlight-color:transparent}
+[data-step=choose] .sock{pointer-events:auto}
+.sock img{width:100%;height:100%;object-fit:contain;display:block;position:relative;filter:drop-shadow(0 18px 24px rgba(5,8,30,.55));transition:transform .35s var(--ease),filter .35s;animation:sway 5s ease-in-out infinite;transform-origin:50% 0}
+.sock:nth-child(2) img{animation-delay:-1.6s}.sock:nth-child(3) img{animation-delay:-3.2s}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+[data-step=choose] .sock:hover img,[data-step=choose] .sock:focus-visible img{transform:translateY(-10px) scale(1.04);filter:drop-shadow(0 26px 30px rgba(5,8,30,.6)) drop-shadow(0 0 22px rgba(176,200,255,.35))}
+.sock:focus-visible{outline:none}
+.sock:focus-visible::after{content:"";position:absolute;inset:-10px;border:2px solid var(--gold);border-radius:24px}
+.glow{position:absolute;inset:-35% -60%;background:radial-gradient(closest-side,rgba(176,200,255,.55),rgba(182,156,255,.18) 55%,transparent);opacity:0;transition:opacity .5s;pointer-events:none}
+.sock.chosen .glow{opacity:1;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+.tw{position:absolute;width:12px;height:12px;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff 0 18%,transparent 20%),conic-gradient(from 45deg,transparent 0 10%,#fff8e0 12% 13%,transparent 15% 35%,#fff8e0 37% 38%,transparent 40% 60%,#fff8e0 62% 63%,transparent 65% 85%,#fff8e0 87% 88%,transparent 90%)}
+.sock.chosen .tw{animation:twinkle 1.6s ease-in-out infinite}
+.tw:nth-of-type(1){left:-18%;top:12%}.tw:nth-of-type(2){right:-14%;top:30%;animation-delay:-.5s!important;width:16px;height:16px}.tw:nth-of-type(3){left:-6%;top:62%;animation-delay:-1s!important}.tw:nth-of-type(4){right:-22%;top:78%;animation-delay:-.2s!important;width:9px;height:9px}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(30deg)}}
+[data-step=loading] .sock.chosen img{animation:wiggle .5s ease-in-out infinite}
+@keyframes wiggle{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+/* flow */
+#flow{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;padding:84px 20px 32px;gap:20px}
+.visual{position:relative;width:100%;height:210px;display:grid;place-items:center;transition:height var(--t-move) var(--ease)}
+[data-step=gift] .visual{height:236px}
+.slot{width:104px;aspect-ratio:.492}
+.gift{position:absolute;left:50%;top:50%;width:224px;aspect-ratio:1;margin:-112px 0 0 -112px;opacity:0;transform:scale(.18);transition:transform .8s var(--ease),opacity .5s var(--ease);pointer-events:none}
+.gift img{width:100%;height:100%;display:block}
+[data-step=gift] .gift{opacity:1;transform:scale(1);animation:float 4s ease-in-out .9s infinite}
+@keyframes float{50%{translate:0 -6px}}
+.content{width:100%;max-width:400px;text-align:center}
+.block{transition:opacity .35s var(--ease)}
+.block[hidden]{display:none}
+.eyebrow{font-size:14px;font-weight:500;color:var(--gold);margin:0 0 8px}
+form{margin-top:22px;text-align:left;display:grid;gap:14px}
+.field label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.input{width:100%;height:52px;border-radius:14px;border:1.5px solid rgba(255,255,255,.35);background:rgba(17,20,46,.55);backdrop-filter:blur(10px);padding:0 16px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.input::placeholder{color:rgba(255,255,255,.5)}
+.input:hover{border-color:rgba(255,255,255,.55)}
+.input:focus{outline:none;border-color:var(--lav);box-shadow:0 0 0 4px rgba(182,156,255,.25)}
+.input[aria-invalid=true]{border-color:var(--err);box-shadow:0 0 0 4px rgba(255,138,128,.18)}
+.input:disabled{opacity:.6}
+.help{min-height:20px;margin-top:6px;font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:flex-start}
+.help.err{color:var(--err)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);cursor:pointer;line-height:1.4}
+.check input{appearance:none;flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid rgba(255,255,255,.45);background:rgba(17,20,46,.5);margin:0;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--lav);border-color:var(--lav)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:40px;border:0;background:#fff;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{box-shadow:0 8px 28px rgba(176,200,255,.35)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{cursor:progress;background:rgba(255,255,255,.85)}
+.btn.sec{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.btn.sec:hover{background:rgba(255,255,255,.1);box-shadow:none}
+.spin{display:inline-block;vertical-align:-3px;margin-right:6px;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(17,20,46,.25);border-top-color:var(--ink);animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.small{font-size:12.5px;color:var(--mut);margin:0;line-height:1.45}
+.small a{color:#fff}
+.link{background:none;border:0;padding:10px 4px;color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.link:hover{color:#fff}
+.code{margin:22px 0 14px;width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 10px 0 18px;border-radius:16px;border:1.5px dashed var(--gold);background:rgba(17,20,46,.6);backdrop-filter:blur(10px);cursor:pointer;transition:background .2s,border-color .2s}
+.code:hover{background:rgba(245,200,107,.1)}
+.code b{font:600 clamp(17px,4.6vw,20px)/1 Onest,sans-serif;letter-spacing:.08em;color:var(--gold);white-space:nowrap}
+.code span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;padding:8px 12px;border-radius:30px;background:rgba(255,255,255,.12);white-space:nowrap}
+.code.copied{border-style:solid;border-color:var(--ok)}
+.code.copied span{background:var(--ok);color:var(--ink)}
+.ctas{display:grid;gap:12px}
+.demo{margin-top:18px;padding:10px 12px;border-radius:12px;background:rgba(17,20,46,.5);font-size:12.5px;color:var(--mut);display:flex;gap:8px;text-align:left}
+.toast{position:fixed;left:50%;bottom:24px;z-index:9;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:40px;background:#fff;color:var(--ink);font-weight:500;font-size:14px;box-shadow:0 10px 30px rgba(5,8,30,.4);display:flex;gap:8px;align-items:center;transition:opacity .3s,transform .3s var(--ease);pointer-events:none;max-width:calc(100vw - 32px);white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:1024px){
+  #flow{grid-template-columns:minmax(0,520px) minmax(0,400px);justify-content:center;align-items:center;column-gap:clamp(40px,6vw,120px);padding:96px 5vw 48px}
+  .visual{grid-column:1;height:min(560px,72vh)!important;width:100%}
+  .content{grid-column:2;text-align:left}
+  .slot{width:250px}
+  .gift{width:380px;margin:-190px 0 0 -190px}
+  .sub{margin-left:0}
+  .ctas{grid-template-columns:1fr}
+  .top{inset:24px 32px auto}
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--t-move:.01s;--t-fade:.2s}
+  *,*::before,*::after{animation:none!important}
+  .gift{transition:opacity .3s!important;transform:none}
+}
+</style>
+</head>
+<body>
+<main class="stage" id="app" data-step="choose">
+  <div class="veil"></div>
+  <div class="top">
+    <span class="label"><i></i>Різдво з Perla Helsa</span>
+    <button class="icon-btn" id="close" type="button" aria-label="Закрити та почати спочатку">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="grid">
+    <section id="choose" aria-labelledby="t-choose">
+      <div class="txt">
+        <h1 id="t-choose" tabindex="-1">Обери свою чарівну шкарпетку</h1>
+        <p class="sub">У кожній захований святковий подарунок. Обирай серцем.</p>
+      </div>
+      <div class="row" aria-hidden="true"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div>
+      <p class="hint txt"><b>✦</b> Натисни на шкарпетку, щоб відкрити</p>
+    </section>
+
+    <section id="flow" class="off" aria-live="off">
+      <div class="visual"><div class="slot" id="slot"></div><div class="gift" aria-hidden="true"><img src="assets/gift.webp" alt=""></div></div>
+      <div class="content">
+        <div class="block" id="b-email">
+          <h2 id="t-email" tabindex="-1">Твоя шкарпетка вже чекає</h2>
+          <p class="sub">Залиш email — і ми одразу відкриємо подарунок.</p>
+          <form id="form" novalidate>
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-describedby="help" spellcheck="false">
+              <div class="help" id="help">Надішлемо лише святкові новини, без спаму</div>
+            </div>
+            <label class="check"><input type="checkbox" id="news"> Хочу отримувати поради щодо здоров'я та персональні знижки</label>
+            <button class="btn" id="submit" type="submit"><span id="btn-label">Відкрити подарунок</span></button>
+            <p class="small">Натискаючи кнопку, ти погоджуєшся з <a href="https://perlahelsa.ua/" target="_blank" rel="noopener">Політикою конфіденційності</a>.</p>
+          </form>
+          <button class="link" id="back" type="button">← Обрати іншу шкарпетку</button>
+        </div>
+
+        <div class="block" id="b-gift" hidden>
+          <p class="eyebrow">Твій подарунок</p>
+          <h2 id="t-gift" tabindex="-1">−15% на все замовлення</h2>
+          <p class="sub">Промокод діє до 31 грудня на весь асортимент Perla Helsa.</p>
+          <button class="code" id="code" type="button" aria-describedby="code-hint"><b>PERLA-XMAS15</b><span id="code-state"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копіювати</span></button>
+          <span class="sr" id="code-hint">Натисни, щоб скопіювати промокод</span>
+          <div class="ctas">
+            <a class="btn" href="https://perlahelsa.ua/store" target="_blank" rel="noopener">Перейти до покупок</a>
+            <a class="btn sec" href="https://perlahelsa.ua/store" target="_blank" rel="noopener">Дивитись святкові набори</a>
+          </div>
+          <p class="demo"><span aria-hidden="true">ⓘ</span><span>Демо-прототип: email нікуди не надсилається й не зберігається, промокод показовий.</span></p>
+          <button class="link" id="restart" type="button">Почати спочатку</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="layer" id="layer">
+    <button class="sock" type="button" data-c="emerald" aria-label="Смарагдова шкарпетка"><span class="glow"></span><img src="assets/sock-emerald.webp" alt=""><span class="tw"></span><span class="tw"></span><span class="tw"></span><span class="tw"></span></button>
+    <button class="sock" type="button" data-c="pearl" aria-label="Перлинна шкарпетка"><span class="glow"></span><img src="assets/sock-pearl.webp" alt=""><span class="tw"></span><span class="tw"></span><span class="tw"></span><span class="tw"></span></button>
+    <button class="sock" type="button" data-c="burgundy" aria-label="Бордова шкарпетка"><span class="glow"></span><img src="assets/sock-burgundy.webp" alt=""><span class="tw"></span><span class="tw"></span><span class="tw"></span><span class="tw"></span></button>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app'), socks=[...document.querySelectorAll('.sock')], phs=[...document.querySelectorAll('.ph')];
+const W0=240, CODE='PERLA-XMAS15';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let step='choose', chosen=null, timers=[], cache=[], touched=false;
+const later=(fn,ms)=>timers.push(setTimeout(fn,reduce.matches?Math.min(ms,150):ms));
+const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+
+function rel(el){const a=el.getBoundingClientRect(),s=app.getBoundingClientRect();return{x:a.left-s.left,y:a.top-s.top,w:a.width,h:a.height}}
+function place(){
+  if(step==='choose'||!cache.length) cache=phs.map(rel);
+  socks.forEach((el,i)=>{
+    let r=cache[i],op=1,k=1,dx=0;
+    const me=el.dataset.c===chosen;
+    if(step==='selected'){
+      if(me){const vh=innerHeight,h=Math.min(vh*.56,480,innerWidth*.9/.492),w=h*.492;r={x:(app.clientWidth-w)/2,y:scrollY+(vh-h)/2,w,h}}
+      else{op=0;k=.6;dx=i<socks.findIndex(s=>s.dataset.c===chosen)?-60:60}
+    }else if(step!=='choose'){
+      if(me){r=rel($('#slot'));if(step==='gift'){op=0;k=1.25}}
+      else{op=0;k=.6}
+    }
+    const s=r.w/W0*k, x=r.x+r.w*(1-k)/2+dx, y=r.y+r.h*(1-k)/2;
+    el.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+    el.style.opacity=op;
+    el.classList.toggle('chosen',me&&step!=='choose');
+    el.tabIndex=step==='choose'?0:-1;
+  });
+}
+function setStep(s,focus){
+  step=s; app.dataset.step=s;
+  $('#choose').classList.toggle('off',!(s==='choose'||s==='selected'));
+  $('#flow').classList.toggle('off',!['email','loading','gift'].includes(s));
+  $('#b-email').hidden=s==='gift'; $('#b-gift').hidden=s!=='gift';
+  requestAnimationFrame(()=>{place(); if(focus) $(focus).focus({preventScroll:false})});
+}
+socks.forEach(el=>el.addEventListener('click',()=>{
+  if(step!=='choose')return;
+  chosen=el.dataset.c; setStep('selected');
+  later(()=>setStep('email','#t-email'),750);
+}));
+
+const email=$('#email'), help=$('#help'), btn=$('#submit'), lbl=$('#btn-label');
+const HELP=help.textContent;
+function check(){
+  const v=email.value.trim();
+  if(!v) return 'Введи email, щоб отримати подарунок';
+  if(!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(v)) return 'Схоже, в адресі помилка — перевір, будь ласка';
+  return '';
+}
+function show(msg){
+  email.setAttribute('aria-invalid',msg?'true':'false');
+  help.classList.toggle('err',!!msg);
+  help.textContent=msg||HELP;
+  help.setAttribute('role',msg?'alert':'');
+}
+email.addEventListener('input',()=>{if(touched)show(check())});
+email.addEventListener('blur',()=>{if(touched&&email.value)show(check())});
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault(); if(step!=='email')return;
+  touched=true; const m=check(); show(m);
+  if(m){email.focus();return}
+  setStep('loading'); email.disabled=true; btn.disabled=true; $('#back').disabled=true;
+  btn.setAttribute('aria-busy','true');
+  lbl.innerHTML='<span class="spin" aria-hidden="true"></span> Відкриваємо подарунок…';
+  // Simulated submission — nothing leaves the browser.
+  later(()=>{setStep('gift','#t-gift'); burst()},1400);
+});
+$('#back').addEventListener('click',reset);
+$('#restart').addEventListener('click',reset);
+$('#close').addEventListener('click',reset);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&step!=='choose')reset()});
+function reset(){
+  clear(); chosen=null; touched=false;
+  email.disabled=false; email.value=''; btn.disabled=false; $('#back').disabled=false; btn.removeAttribute('aria-busy');
+  lbl.textContent='Відкрити подарунок'; show(''); setCopied(false);
+  setStep('choose','#t-choose');
+}
+
+const codeBtn=$('#code'), cs=$('#code-state'), COPY_HTML=cs.innerHTML, toast=$('#toast');
+let ct;
+function setCopied(on){
+  codeBtn.classList.toggle('copied',on);
+  cs.innerHTML=on?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L19 7"/></svg>Скопійовано':COPY_HTML;
+}
+function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(ct);ct=setTimeout(()=>toast.classList.remove('show'),2600)}
+function fallbackCopy(){
+  const ta=document.createElement('textarea');ta.value=CODE;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';
+  document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok;
+}
+codeBtn.addEventListener('click',async()=>{
+  let ok=false;
+  try{await navigator.clipboard.writeText(CODE);ok=true}catch(e){ok=fallbackCopy()}
+  if(ok){setCopied(true);say('✓ Промокод скопійовано');later(()=>setCopied(false),3000)}
+  else say('Не вдалося скопіювати — введи код PERLA-XMAS15 вручну');
+});
+
+// one-shot sparkle burst from the sock's position
+const cv=$('#fx'), cx=cv.getContext('2d');
+function burst(){
+  if(reduce.matches)return;
+  const dpr=devicePixelRatio||1; cv.width=app.clientWidth*dpr; cv.height=app.clientHeight*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  const o=rel($('#slot')), ox=o.x+o.w/2, oy=o.y+o.h/2;
+  const cols=['#F5C86B','#ffffff','#B69CFF','#B0C8FF','#FFE3A3'];
+  const P=Array.from({length:90},()=>{const a=Math.random()*Math.PI*2,v=2+Math.random()*6;return{x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.5,r:1.5+Math.random()*3,c:cols[Math.random()*cols.length|0],l:1}});
+  let f=0;(function tick(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.09;p.vx*=.985;p.l-=.011;
+      if(p.l>0){cx.globalAlpha=p.l;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}});
+    if(++f<100)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+
+let rt;
+addEventListener('resize',()=>{
+  socks.forEach(s=>s.style.transition='none');
+  if(step==='choose')cache=[]; place();
+  clearTimeout(rt);rt=setTimeout(()=>socks.forEach(s=>s.style.transition=''),100);
+});
+const imgs=[...document.images];
+Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(place);
+document.fonts&&document.fonts.ready.then(place);
+socks.forEach(s=>s.style.transition='none'); place(); requestAnimationFrame(()=>socks.forEach(s=>s.style.transition=''));
+}
+</script>
+</body>
+</html>

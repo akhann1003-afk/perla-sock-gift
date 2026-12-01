@@ -1,2 +1,9 @@
-# perla-sock-gift
-Prototype of the gift giveaway flow featuring the "Socks" promotional activity
+# Чарівна шкарпетка — Perla Helsa
+
+Інтерактивний прототип різдвяного флоу «обери шкарпетку → залиш email → отримай подарунок».
+
+- Чистий HTML/CSS/JS, без збірки — відкривай `index.html` або вмикай GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
+- Адаптив (мобайл / планшет / десктоп), валідація email, стан завантаження, копіювання промокоду, `prefers-reduced-motion`.
+- Демо: email нікуди не надсилається й не зберігається, промокод `PERLA-XMAS15` показовий.
+
+Дизайн: Figma «december-winter-market», секції 88:5 (компоненти), 89:4 (мобайл), 91:250 (десктоп).
