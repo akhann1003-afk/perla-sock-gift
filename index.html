@@ -180,7 +180,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
               <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-describedby="help" spellcheck="false">
               <div class="help" id="help"></div>
             </div>
-            <label class="check"><input type="checkbox" id="news"> Хочу отримувати святкові пропозиції Perla Helsa</label>
+            <label class="check"><input type="checkbox" id="news" checked> Хочу отримувати поради щодо здоров’я та персональні знижки</label>
             <button class="btn" id="submit" type="submit"><span id="btn-label">Відкрити подарунок</span></button>
             <p class="small">Натискаючи кнопку, ти погоджуєшся з <a href="https://perlahelsa.ua/" target="_blank" rel="noopener">Політикою конфіденційності</a>.</p>
           </form>
@@ -279,7 +279,7 @@ $('#form').addEventListener('submit',e=>{
 });
 ['#back','#restart','#close'].forEach(s=>$(s).addEventListener('click',reset));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&step!=='choose')reset()});
-function reset(){clear(); chosen=null; touched=false; email.disabled=btn.disabled=$('#back').disabled=false; email.value=''; btn.removeAttribute('aria-busy'); lbl.textContent='Відкрити подарунок'; show(''); setCopied(false); setStep('choose','#t-choose');}
+function reset(){clear(); chosen=null; touched=false; email.disabled=btn.disabled=$('#back').disabled=false; email.value=''; btn.removeAttribute('aria-busy'); lbl.textContent='Відкрити подарунок'; $('#news').checked=true; show(''); setCopied(false); setStep('choose','#t-choose');}
 const codeBtn=$('#code'), cs=$('#code-state'), COPY=cs.innerHTML, toast=$('#toast'); let ct;
 function setCopied(on){codeBtn.classList.toggle('copied',on);cs.innerHTML=on?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L19 7"/></svg>Скопійовано':COPY}
 function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(ct);ct=setTimeout(()=>toast.classList.remove('show'),2600)}
